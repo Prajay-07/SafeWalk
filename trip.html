@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Trip Tracker | SafeWalk</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/trip.css">
+
+    <!-- Leaflet CSS -->
+<link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet/dist/leaflet.css"
+/>
+
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <header>
+
+        <nav class="navbar">
+
+            <div class="logo">
+
+                <i class="fa-solid fa-shield-heart"></i>
+
+                <span>SafeWalk</span>
+
+            </div>
+
+            <ul class="nav-links">
+
+                <li><a href="index.html">Home</a></li>
+
+                <li><a href="trip.html" class="active">Trip Tracker</a></li>
+
+                <li><a href="contacts.html">Contacts</a></li>
+
+                <li><a href="location.html">Live Location</a></li>
+
+                   <li><a href="fakecall.html">Fake Call</a></li>
+
+                <li><a href="tips.html">Safety Tips</a></li>
+
+                <li><a href="settings.html">Settings</a></li>
+
+            </ul>
+
+        </nav>
+
+    </header>
+
+    <!-- ================= PAGE TITLE ================= -->
+
+    <section class="trip-header">
+
+        <h1>Trip Tracker</h1>
+
+        <p>
+            Start a safe trip and let SafeWalk keep track until you reach your destination.
+        </p>
+
+    </section>
+
+    <!-- ================= TRIP CARD ================= -->
+
+    <section class="trip-container">
+
+        <div class="trip-card">
+
+            <h2>Start a New Trip</h2>
+
+            <label>Destination</label>
+
+            <input
+                type="text"
+                id="destination"
+                placeholder="Enter your destination">
+
+            <label>Estimated Travel Time (Minutes)</label>
+
+            <input
+                type="number"
+                id="minutes"
+                placeholder="Example : 30">
+
+            <button id="startTrip">
+
+                <i class="fa-solid fa-location-arrow"></i>
+
+                Start Trip
+
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- ================= ACTIVE TRIP ================= -->
+
+<section class="active-trip">
+
+    <div class="trip-status">
+
+        <h2>Current Trip</h2>
+
+        <p id="tripDestination">
+            Destination : --
+        </p>
+
+<!-- Journey Progress -->
+
+<div class="progress-section">
+
+    <div class="progress-header">
+
+        <span>Journey Progress</span>
+
+        <span id="progressPercent">0%</span>
+
+    </div>
+
+    <div class="progress-bar">
+
+        <div id="progressFill"></div>
+
+    </div>
+
+</div>
+
+<!-- Live Location -->
+
+<div class="live-location">
+
+    <h3>
+        📍 Live Location
+    </h3>
+
+    <div id="currentLocation">
+
+        <p class="location-name">
+            📌 Waiting for location...
+        </p>
+
+        <p class="location-address">
+            --
+        </p>
+
+        <p class="location-coordinates">
+            🌍 Latitude : --
+        </p>
+
+        <p class="location-coordinates">
+            🌍 Longitude : --
+        </p>
+
+        <span class="live-status">
+            🟢 Live
+        </span>
+
+    </div>
+
+    <div id="map">
+
+    <div id="mapPlaceholder">
+
+        <i class="fa-solid fa-map-location-dot"></i>
+
+        <h3>Live Map</h3>
+
+        <p>
+            Your live location map will appear
+            after you start your trip.
+        </p>
+
+    </div>
+
+</div>
+
+</div>
+
+<!-- count down  -->
+        <div id="countdown">
+
+            00:00
+
+        </div>
+
+        <div class="trip-buttons">
+
+        
+            <button id="sosBtn">
+
+                🚨 SOS
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+    <!-- ===============================
+     JOURNEY COMPLETED POPUP
+================================ -->
+
+<div id="journeyPopup" class="journey-popup">
+
+    <div class="journey-box">
+
+        <div class="journey-icon">
+            ✅
+        </div>
+
+        <h2>Journey Time Completed</h2>
+
+        <p>
+            Your estimated travel time has ended.
+            <br>
+            Have you reached your destination safely?
+        </p>
+
+        <h1 id="journeyCountdown">
+
+            30
+
+        </h1>
+
+        <p class="respond-text">
+
+            Respond within 30 seconds
+
+        </p>
+
+        <div class="journey-buttons">
+
+            <button id="journeySafeBtn">
+
+                ✅ I'm Safe
+
+            </button>
+
+            <button id="extendTripBtn">
+
+                ⏱ Extend Trip (+10 min)
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ===============================
+     FULL SCREEN EMERGENCY OVERLAY
+================================ -->
+
+<div id="warningPopup" class="warning-popup">
+
+    <div class="warning-box">
+
+        <div class="warning-icon">
+
+            ⚠️
+
+        </div>
+
+        <h2>
+
+             EMERGENCY ALERT
+
+
+        </h2>
+
+        <p>
+
+              Cancel the alert or send SOS immediately
+
+        </p>
+
+        <h1 id="warningCountdown">
+
+            5
+
+        </h1>
+
+
+
+      <div class="warning-buttons">
+
+    <button id="safeNowBtn">
+
+        ✅ Cancel SOS
+
+    </button>
+
+    <button id="sendSOSBtn">
+
+        🚨 Send SOS Now
+
+    </button>
+
+</div>
+
+    </div>
+
+</div>
+
+
+<!-- ================= TRIP HISTORY ================= -->
+
+<section class="history-section">
+
+    <div class="history-card">
+
+        <h2>📜 Trip History</h2>
+
+        <div id="historyList">
+
+            <p class="empty-history">
+
+                No trips yet.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<footer class="footer">
+
+    <div class="footer-content">
+
+        <div class="footer-logo">
+
+            <i class="fa-solid fa-shield-heart"></i>
+
+            <h2>SafeWalk</h2>
+
+            <p>
+                Your trusted personal safety companion.
+                <br>
+                Stay Connected • Stay Protected • Stay Confident
+            </p>
+
+        </div>
+
+        <div class="footer-links">
+
+            <h3>Quick Links</h3>
+
+            <div class="footer-menu">
+
+                <a href="index.html">Home</a>
+                <a href="trip.html">Trip Tracker</a>
+                <a href="contacts.html">Contacts</a>
+                <a href="location.html">Live Location</a>
+                <a href="fakecall.html">Fake Call</a>
+                <a href="tips.html">Safety Tips</a>
+                <a href="settings.html">Settings</a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+
+        © 2026 SafeWalk | All Rights Reserved.
+
+    </div>
+
+</footer>
+    <!-- JS -->
+
+    <script src="js/app.js"></script>
+
+    <script src="js/utils.js"></script>
+
+    <!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+    <script src="js/trip.js"></script>
+
+</body>
+
+</html>

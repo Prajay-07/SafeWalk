@@ -1,0 +1,370 @@
+/* ===============================
+   BODY
+=============================== */
+
+body{
+
+    font-family:'Poppins',sans-serif;
+    background:#0F172A;
+    color:white;
+
+}
+
+/* ===============================
+   PAGE
+=============================== */
+
+.tips-page{
+
+    width:100%;
+    max-width:1200px;
+    margin:auto;
+    padding:60px 20px 80px;
+
+}
+
+/* ===============================
+   HEADER
+=============================== */
+
+.tips-header{
+
+    text-align:center;
+    margin-bottom:50px;
+
+}
+
+.tips-badge{
+
+    display:inline-block;
+
+    background:#22C55E;
+
+    color:white;
+
+    padding:10px 24px;
+
+    border-radius:30px;
+
+    font-weight:600;
+
+    margin-bottom:20px;
+
+}
+
+.tips-header h1{
+
+    font-size:52px;
+
+    margin-bottom:15px;
+
+}
+
+.tips-header p{
+
+    font-size:20px;
+
+    color:#CBD5E1;
+
+}
+
+/* ===============================
+   MAIN CONTAINER
+=============================== */
+
+.tips-grid{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:50px;
+
+}
+
+/* ===============================
+   TIP SECTIONS
+=============================== */
+
+.tips-section{
+
+    width:100%;
+
+}
+
+.section-title{
+
+    font-size:34px;
+
+    margin-bottom:25px;
+
+    color:#FFFFFF;
+
+   display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    flex-wrap:wrap;
+
+
+}
+
+/* ===============================
+   THREE CARDS ROW
+=============================== */
+
+.tips-row{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:25px;
+
+}
+
+/* ===============================
+   CARD
+=============================== */
+
+.tip-card{
+
+    background:#1E293B;
+
+    border-radius:20px;
+
+    padding:28px;
+
+    border:2px solid rgba(108,99,255,.12);
+
+    transition:.35s;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.22);
+
+    height:100%;
+
+}
+
+.tip-card:hover{
+
+    transform:translateY(-8px);
+
+    border-color:#6C63FF;
+
+    box-shadow:0 20px 40px rgba(108,99,255,.18);
+
+}
+
+/* ===============================
+   ICON
+=============================== */
+
+.tip-icon{
+
+    width:70px;
+
+    height:70px;
+
+    border-radius:18px;
+
+    background:#6C63FF;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    margin-bottom:22px;
+
+}
+
+.tip-icon i{
+
+    color:white;
+
+    font-size:30px;
+
+}
+
+/* ===============================
+   CONTENT
+=============================== */
+.tip-card h2{
+
+    font-size:22px;
+
+    margin-bottom:15px;
+
+    color:white;
+
+}
+.tip-card p{
+
+    color:#CBD5E1;
+
+    font-size:15px;
+
+    line-height:1.8;
+
+}
+
+/* ===============================
+   TABLET
+=============================== */
+
+@media(max-width:992px){
+
+.tips-row{
+
+grid-template-columns:repeat(2,1fr);
+
+}
+
+}
+
+/* ===============================
+   MOBILE
+=============================== */
+
+@media(max-width:768px){
+
+.tips-header h1{
+
+font-size:38px;
+
+}
+
+.tips-header p{
+
+font-size:17px;
+
+}
+
+.section-title{
+
+font-size:28px;
+
+margin-bottom:18px;
+
+}
+
+/* Horizontal scroll */
+
+.tips-row{
+
+display:flex;
+
+overflow-x:auto;
+
+gap:16px;
+
+padding:5px 0 15px;
+
+scroll-snap-type:x mandatory;
+
+scrollbar-width:none;
+
+}
+
+.tips-row::-webkit-scrollbar{
+
+display:none;
+
+}
+
+/* Each card */
+
+.tip-card{
+
+    flex:0 0 85%;
+
+    scroll-snap-align:start;
+
+    padding:25px;
+
+}
+/* Smaller icon */
+
+.tip-icon{
+
+width:65px;
+
+height:65px;
+
+}
+
+.tip-icon i{
+
+font-size:28px;
+
+}
+
+.tip-card h2{
+
+font-size:22px;
+
+}
+
+.tip-card p{
+
+font-size:15px;
+
+line-height:1.7;
+
+}
+
+.tips-page{
+
+    padding-left:16px;
+
+    padding-right:16px;
+
+}
+
+}
+
+@media(max-width:480px){
+
+.tips-header h1{
+    font-size:30px;
+}
+
+.tips-header p{
+    font-size:15px;
+}
+
+.tips-badge{
+    font-size:13px;
+    padding:8px 18px;
+}
+
+.section-title{
+    font-size:22px;
+}
+
+.tip-card{
+    flex:0 0 90%;
+    padding:22px;
+}
+
+.tip-icon{
+    width:55px;
+    height:55px;
+}
+
+.tip-icon i{
+    font-size:24px;
+}
+
+.tip-card h2{
+    font-size:20px;
+}
+
+.tip-card p{
+    font-size:14px;
+}
+
+}

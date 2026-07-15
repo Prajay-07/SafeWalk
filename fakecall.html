@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Fake Call | SafeWalk</title>
+
+<!-- Google Fonts -->
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+rel="stylesheet">
+
+<!-- Font Awesome -->
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<!-- CSS -->
+
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/fakecall.css">
+
+</head>
+
+<body>
+
+<!-- =====================================
+     NAVBAR
+====================================== -->
+
+<header>
+
+<nav class="navbar">
+
+<div class="logo">
+
+<i class="fa-solid fa-shield-heart"></i>
+
+<span>SafeWalk</span>
+
+</div>
+
+<ul class="nav-links">
+
+<li><a href="index.html">Home</a></li>
+
+<li><a href="trip.html">Trip Tracker</a></li>
+
+<li><a href="contacts.html">Contacts</a></li>
+
+<li><a href="location.html">Live Location</a></li>
+
+<li><a href="fakecall.html" class="active">Fake Call</a></li>
+
+<li><a href="tips.html">Safety Tips</a></li>
+
+<li><a href="settings.html">Settings</a></li>
+
+</ul>
+
+</nav>
+
+</header>
+
+<!-- =====================================
+     SCHEDULE SCREEN
+====================================== -->
+
+<section id="scheduleScreen" class="fakecall-page">
+
+<div class="fakecall-card">
+
+<div class="fakecall-header">
+
+<div class="fakecall-badge">
+
+📞 FAKE CALL
+
+</div>
+
+<h1>Fake Incoming Call</h1>
+
+<p>
+
+Schedule a realistic incoming call to help you leave uncomfortable situations safely.
+
+</p>
+
+</div>
+
+<div class="form-group">
+
+<label>
+
+Caller
+
+</label>
+
+<select id="callerSelect">
+
+<option>Mom</option>
+
+<option>Dad</option>
+
+<option>Friend</option>
+
+<option>Police</option>
+
+<option>Unknown Number</option>
+
+</select>
+
+</div>
+
+<div class="delay-box">
+
+<i class="fa-solid fa-clock"></i>
+
+Fake call will arrive after
+
+<strong>10 Seconds</strong>
+
+</div>
+
+<div class="info-box">
+
+<i class="fa-solid fa-circle-info"></i>
+
+Continue using your phone normally.
+
+The fake call will appear automatically.
+
+</div>
+
+<button id="startFakeCall">
+
+<i class="fa-solid fa-phone"></i>
+
+Start Fake Call
+
+</button>
+
+</div>
+
+</section>
+
+<!-- =====================================
+     INCOMING CALL SCREEN
+====================================== -->
+
+<section id="incomingScreen" class="incoming-screen">
+
+     <div class="status-bar">
+
+    <span id="statusTime">
+
+        09:41
+
+    </span>
+
+    <div class="status-icons">
+
+        <i class="fa-solid fa-signal"></i>
+
+        <i class="fa-solid fa-wifi"></i>
+
+        <span id="batteryLevel">
+
+            🔋86%
+
+        </span>
+
+    </div>
+
+</div>
+
+<div class="incoming-content">
+
+<p class="call-status">
+
+Incoming Call...
+
+</p>
+
+<div class="caller-image">
+
+    <img id="incomingPhoto"
+         src="assets/images/mom.jpg"
+         alt="Caller">
+
+</div>
+
+<h1 id="incomingName">
+
+Mom
+
+</h1>
+
+<p class="caller-type">
+
+<i class="fa-solid fa-mobile-screen"></i>
+
+Mobile
+
+</p>
+
+<div class="incoming-buttons">
+
+<button id="declineBtn" class="decline-btn">
+
+<i class="fa-solid fa-phone-slash"></i>
+
+</button>
+
+<button id="acceptBtn" class="accept-btn">
+
+<i class="fa-solid fa-phone"></i>
+
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- =====================================
+     CONNECTED SCREEN
+====================================== -->
+
+<section id="connectedScreen" class="connected-screen">
+
+<div class="status-bar">
+
+    <span id="statusTime">
+
+        09:41
+
+    </span>
+
+    <div class="status-icons">
+
+        <i class="fa-solid fa-signal"></i>
+
+        <i class="fa-solid fa-wifi"></i>
+
+        <span id="batteryLevel">
+
+            🔋86%
+
+        </span>
+
+    </div>
+
+</div>
+
+<div class="connected-content">
+
+<p class="call-status">
+
+Connected
+
+</p>
+
+<div class="caller-image">
+
+    <img id="connectedPhoto"
+         src="assets/images/mom.jpg"
+         alt="Caller">
+
+</div>
+
+<h1 id="connectedName">
+
+Mom
+
+</h1>
+
+<h2 id="callTimer">
+
+00:00
+
+</h2>
+
+<div class="call-controls">
+
+<button>
+
+<i class="fa-solid fa-microphone-slash"></i>
+
+<span>Mute</span>
+
+</button>
+
+<button>
+
+<i class="fa-solid fa-volume-high"></i>
+
+<span>Speaker</span>
+
+</button>
+
+</div>
+
+<button id="endCallBtn" class="end-btn">
+
+<i class="fa-solid fa-phone-slash"></i>
+
+End Call
+
+</button>
+
+</div>
+
+</section>
+
+<!-- Audio (used later) -->
+
+<audio id="ringtone" loop>
+
+<source src="assets/audio/ringtone.mp3" type="audio/mpeg">
+
+</audio>
+
+<footer class="footer">
+
+    <div class="footer-content">
+
+        <div class="footer-logo">
+
+            <i class="fa-solid fa-shield-heart"></i>
+
+            <h2>SafeWalk</h2>
+
+            <p>
+                Your trusted personal safety companion.
+                <br>
+                Stay Connected • Stay Protected • Stay Confident
+            </p>
+
+        </div>
+
+        <div class="footer-links">
+
+            <h3>Quick Links</h3>
+
+            <div class="footer-menu">
+
+                <a href="index.html">Home</a>
+                <a href="trip.html">Trip Tracker</a>
+                <a href="contacts.html">Contacts</a>
+                <a href="location.html">Live Location</a>
+                <a href="fakecall.html">Fake Call</a>
+                <a href="tips.html">Safety Tips</a>
+                <a href="settings.html">Settings</a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+
+        © 2026 SafeWalk | All Rights Reserved.
+
+    </div>
+
+</footer>
+<script src="js/app.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/fakecall.js"></script>
+
+</body>
+
+</html>

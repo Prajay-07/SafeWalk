@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Live Location | SafeWalk</title>
+
+    <!-- Google Fonts -->
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- CSS -->
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/location.css">
+
+    <!-- Leaflet -->
+
+    <link rel="stylesheet"
+        href="https://unpkg.com/leaflet/dist/leaflet.css">
+
+</head>
+
+<body>
+
+<header>
+
+<nav class="navbar">
+
+<div class="logo">
+
+<i class="fa-solid fa-shield-heart"></i>
+
+<span>SafeWalk</span>
+
+</div>
+
+<ul class="nav-links">
+
+<li><a href="index.html">Home</a></li>
+
+<li><a href="trip.html">Trip Tracker</a></li>
+
+<li><a href="contacts.html">Contacts</a></li>
+
+<li><a href="location.html" class="active">Live Location</a></li>
+
+   <li><a href="fakecall.html">Fake Call</a></li>
+
+<li><a href="tips.html">Safety Tips</a></li>
+
+<li><a href="settings.html">Settings</a></li>
+
+</ul>
+
+</nav>
+
+</header>
+
+<section class="location-page">
+
+<div class="location-card">
+
+<div class="location-header">
+
+<div class="live-badge">
+
+📍 LIVE LOCATION
+
+</div>
+
+<h1>Your Current Location</h1>
+
+<p>
+
+View your real-time location anytime.
+
+</p>
+
+</div>
+
+<!-- Status -->
+
+<div class="status-grid">
+
+<div class="status-card">
+
+<i class="fa-solid fa-location-crosshairs"></i>
+
+<h3>GPS</h3>
+
+<p id="gpsStatus">
+
+Waiting...
+
+</p>
+
+</div>
+
+<div class="status-card">
+
+<i class="fa-solid fa-bullseye"></i>
+
+<h3>Accuracy</h3>
+
+<p id="accuracyStatus">
+
+--
+
+</p>
+
+</div>
+
+<div class="status-card">
+
+<i class="fa-solid fa-clock"></i>
+
+<h3>Updated</h3>
+
+<p id="timeStatus">
+
+--
+
+</p>
+
+</div>
+
+</div>
+
+
+<!-- Address -->
+ <div class="section-card">
+
+<div class="address-box">
+
+<h2>
+
+<i class="fa-solid fa-map-location-dot"></i>
+
+Current Address
+
+</h2>
+
+<div class="section-divider">
+
+    <span></span>
+
+    <div class="divider-dot"></div>
+
+    <span></span>
+
+</div>
+
+<div id="addressInfo">
+
+Waiting for GPS...
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Map -->
+
+<div class="section-card">
+
+<div class="map-box">
+
+<h2>
+
+<i class="fa-solid fa-earth-americas"></i>
+
+Live Map
+
+</h2>
+
+<div id="map">
+
+<div id="mapPlaceholder">
+
+<i class="fa-solid fa-map-location-dot"></i>
+
+<h3>Map will appear here</h3>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Coordinates -->
+
+<div class="section-card">
+
+<div class="coordinate-box">
+
+<h2>
+
+<i class="fa-solid fa-globe"></i>
+
+Coordinates
+
+</h2>
+
+<div class="section-divider">
+
+    <span></span>
+
+    <div class="divider-dot"></div>
+
+    <span></span>
+
+</div>
+
+<div class="coordinate-item">
+
+    <i class="fa-solid fa-crosshairs"></i>
+
+    <span class="coordinate-label">
+        Latitude
+    </span>
+
+    <span class="coordinate-colon">
+        :
+    </span>
+
+    <span id="latitude" class="coordinate-value">
+        --
+    </span>
+
+</div>
+
+<div class="coordinate-item">
+
+    <i class="fa-solid fa-crosshairs"></i>
+
+    <span class="coordinate-label">
+        Longitude
+    </span>
+
+    <span class="coordinate-colon">
+        :
+    </span>
+
+    <span id="longitude" class="coordinate-value">
+        --
+    </span>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Buttons -->
+
+<div class="action-buttons">
+
+<button id="copyBtn">
+
+<i class="fa-solid fa-copy"></i>
+
+Copy Coordinates
+
+</button>
+
+<button id="shareBtn">
+
+<i class="fa-solid fa-share-nodes"></i>
+
+Share Location
+
+</button>
+
+<button id="refreshBtn">
+
+<i class="fa-solid fa-rotate-right"></i>
+
+Refresh
+
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+<footer class="footer">
+
+    <div class="footer-content">
+
+        <div class="footer-logo">
+
+            <i class="fa-solid fa-shield-heart"></i>
+
+            <h2>SafeWalk</h2>
+
+            <p>
+                Your trusted personal safety companion.
+                <br>
+                Stay Connected • Stay Protected • Stay Confident
+            </p>
+
+        </div>
+
+        <div class="footer-links">
+
+            <h3>Quick Links</h3>
+
+            <div class="footer-menu">
+
+                <a href="index.html">Home</a>
+                <a href="trip.html">Trip Tracker</a>
+                <a href="contacts.html">Contacts</a>
+                <a href="location.html">Live Location</a>
+                <a href="fakecall.html">Fake Call</a>
+                <a href="tips.html">Safety Tips</a>
+                <a href="settings.html">Settings</a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+
+        © 2026 SafeWalk | All Rights Reserved.
+
+    </div>
+
+</footer>
+<script src="js/app.js"></script>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<script src="js/location.js"></script>
+
+</body>
+
+</html>
